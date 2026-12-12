@@ -1,0 +1,26 @@
+name: Verificar estructura del proyecto
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Comprobar archivos principales
+        run: |
+          test -f README.md
+          test -f challenge_data_analityc.ipynb
+          test -d imagenes
+
+      - name: Comprobar visualizaciones
+        run: |
+          test -f imagenes/total_goles_xpais.png
+          test -f imagenes/resumne_ligas.png
+          test -f imagenes/resumen_5_cluster.png
